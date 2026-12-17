@@ -36,7 +36,7 @@
   .step-title{font-size:18px;font-weight:600;margin:0 0 18px}
   .book{display:grid;grid-template-columns:1fr 240px;gap:28px}
   .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .cal-head .m{font-weight:600;text-transform:capitalize}
+  .cal-head .m{font-weight:600}.cal-head .m::first-letter,.times h3::first-letter{text-transform:uppercase}
   .nav{display:flex;gap:6px}
   .nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:16px}
   .nav button:disabled{opacity:.35;cursor:default}
@@ -47,7 +47,7 @@
   .day.on:hover{border-color:var(--accent)}
   .day.sel{background:var(--accent);color:#111;border-color:var(--accent)}
   .day.today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
-  .times h3{font-size:14px;font-weight:600;margin:6px 0 4px;text-transform:capitalize}
+  .times h3{font-size:14px;font-weight:600;margin:6px 0 4px}
   .tz{font-size:12px;color:var(--muted);margin-bottom:14px}
   .slot{display:block;width:100%;padding:13px;margin-bottom:9px;border-radius:12px;border:1px solid rgba(255,122,26,.45);background:none;color:var(--accent2);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:.15s}
   .slot:hover{background:rgba(255,122,26,.08);border-color:var(--accent)}
