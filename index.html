@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendá una videollamada · Juaquin 365</title>
+<meta name="description" content="Reservá 30 minutos con Juaquin para ver cómo un CRM y un empleado IA pueden ayudar a tu empresa.">
+<meta property="og:title" content="Agendá una videollamada con Juaquin 365">
+<meta property="og:description" content="30 minutos, sin compromiso. Lunes a viernes de 18 a 20 h (hora de Uruguay).">
+<meta name="theme-color" content="#0f0f10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23111'%3E365%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c0d; --panel:#151517; --panel2:#1c1c1f; --line:#2a2a2e; --text:#f2f2f3; --muted:#9a9aa2;
+    --accent:#ff7a1a; --accent2:#ffa45c; --ok:#22c55e; --err:#f87171; --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px;
+       background:radial-gradient(900px 500px at 15% -10%,rgba(255,122,26,.12),transparent 60%),var(--bg)}
+  .card{width:100%;max-width:1040px;background:var(--panel);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:320px 1fr;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .side{padding:32px 28px;border-right:1px solid var(--line);background:linear-gradient(180deg,#18181b,#141416)}
+  .logo{width:56px;height:56px;border-radius:16px;background:var(--accent);color:#111;display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:-.5px}
+  .who{margin-top:18px;color:var(--muted);font-size:14px;font-weight:500}
+  h1{font-size:24px;line-height:1.2;margin:6px 0 18px;letter-spacing:-.4px}
+  .meta{display:flex;flex-direction:column;gap:12px;margin:0 0 22px;padding:0;list-style:none}
+  .meta li{display:flex;gap:10px;align-items:flex-start;color:#d6d6da;font-size:14px}
+  .meta svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:1px}
+  .side p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+  .quote{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:#b9b9c0;font-style:italic;line-height:1.55}
+  .quote b{display:block;font-style:normal;color:var(--accent2);font-weight:600;margin-top:6px;font-size:12px}
+  .main{padding:28px 30px;min-height:540px;position:relative}
+  .step-title{font-size:18px;font-weight:600;margin:0 0 18px}
+  .book{display:grid;grid-template-columns:1fr 240px;gap:28px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .cal-head .m{font-weight:600;text-transform:capitalize}
+  .nav{display:flex;gap:6px}
+  .nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:16px}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dow{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:6px 0}
+  .day{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:none;color:#5c5c63;font:inherit;font-size:15px;cursor:default;position:relative}
+  .day.on{background:rgba(255,122,26,.1);color:var(--accent2);font-weight:600;cursor:pointer;border-color:rgba(255,122,26,.25)}
+  .day.on:hover{border-color:var(--accent)}
+  .day.sel{background:var(--accent);color:#111;border-color:var(--accent)}
+  .day.today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+  .times h3{font-size:14px;font-weight:600;margin:6px 0 4px;text-transform:capitalize}
+  .tz{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .slot{display:block;width:100%;padding:13px;margin-bottom:9px;border-radius:12px;border:1px solid rgba(255,122,26,.45);background:none;color:var(--accent2);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:.15s}
+  .slot:hover{background:rgba(255,122,26,.08);border-color:var(--accent)}
+  .slot small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+  .empty{color:var(--muted);font-size:14px;line-height:1.6;padding:14px;border:1px dashed var(--line);border-radius:12px}
+  .back{background:none;border:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:0;margin-bottom:16px}
+  .back:hover{color:var(--text)}
+  .chosen{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:20px;font-size:14px}
+  .chosen b{color:var(--accent2)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px}
+  label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfcfd4;font-weight:500}
+  label.full{grid-column:1/-1}
+  input,textarea,select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:15px;padding:11px 12px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  textarea{min-height:90px;resize:vertical}
+  .hp{position:absolute;left:-9999px;opacity:0}
+  .btn{grid-column:1/-1;justify-self:start;background:var(--accent);color:#111;border:none;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .btn:hover{background:var(--accent2)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .msg{grid-column:1/-1;font-size:14px;color:var(--err);min-height:18px}
+  .legal{grid-column:1/-1;font-size:12px;color:var(--muted)}
+  .done{max-width:560px}
+  .check{width:56px;height:56px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+  .done h2{margin:0 0 8px;font-size:22px}
+  .done p{color:#cfcfd4;line-height:1.6;margin:0 0 16px}
+  .box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px;font-size:14px;line-height:1.8}
+  .box a{color:var(--accent2);word-break:break-all}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .ghost{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+  .ghost:hover{border-color:var(--accent)}
+  .loading{color:var(--muted);font-size:14px}
+  footer{margin-top:20px;color:#5f5f66;font-size:12px}
+  [hidden]{display:none!important}
+  @media (max-width:860px){
+    .card{grid-template-columns:1fr}
+    .side{border-right:none;border-bottom:1px solid var(--line);padding:24px}
+    .side p,.quote{display:none}
+    .book{grid-template-columns:1fr}
+    .main{padding:22px 18px}
+    form{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <aside class="side">
+    <div class="logo">365</div>
+    <div class="who">Juaquin Morales · Juaquin 365</div>
+    <h1>Videollamada de 30 minutos</h1>
+    <ul class="meta">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutos</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Videollamada (te llega el link al reservar)</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lunes a viernes, 18 a 20 h (Uruguay)</li>
+    </ul>
+    <p>Charlamos sobre tu empresa y vemos, sin vueltas, si un CRM a medida o un empleado con IA te pueden ahorrar tiempo y traer más clientes.</p>
+    <p>Sin compromiso. Si no te sirve, te lo digo.</p>
+    <div class="quote">"Si puedes creer, al que cree todo le es posible."<b>Marcos 9:23</b></div>
+  </aside>
+
+  <section class="main">
+    <!-- Paso 1: fecha y hora -->
+    <div id="s1">
+      <div class="step-title">Elegí día y horario</div>
+      <div class="book">
+        <div>
+          <div class="cal-head">
+            <div class="m" id="mlabel"></div>
+            <div class="nav"><button id="prev" aria-label="Mes anterior">‹</button><button id="next" aria-label="Mes siguiente">›</button></div>
+          </div>
+          <div class="grid" id="dows"></div>
+          <div class="grid" id="days"></div>
+        </div>
+        <div class="times">
+          <h3 id="dlabel">Elegí un día</h3>
+          <div class="tz" id="tzlabel">Horarios en hora de Uruguay</div>
+          <div id="slots"><div class="loading" id="loading">Cargando disponibilidad…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paso 2: datos -->
+    <div id="s2" hidden>
+      <button class="back" id="back">← Cambiar horario</button>
+      <div class="chosen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg><span id="chosen"></span></div>
+      <div class="step-title">Tus datos</div>
+      <form id="f" novalidate>
+        <label>Nombre y apellido *<input name="nombre" required maxlength="80" autocomplete="name"></label>
+        <label>Empresa<input name="empresa" maxlength="100" autocomplete="organization"></label>
+        <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>WhatsApp *<input name="whatsapp" type="tel" required maxlength="25" placeholder="+598 9X XXX XXX" autocomplete="tel"></label>
+        <label class="full">Rubro
+          <select name="rubro">
+            <option value="">Elegí una opción</option>
+            <option>Comercio / tienda</option><option>Servicios profesionales</option><option>Gastronomía</option>
+            <option>Inmobiliaria</option><option>Salud / estética</option><option>Construcción / oficios</option>
+            <option>Turismo</option><option>Otro</option>
+          </select>
+        </label>
+        <label class="full">¿Qué te gustaría resolver?<textarea name="motivo" maxlength="600" placeholder="Ej: pierdo consultas de Instagram, quiero ordenar mis clientes, responder más rápido…"></textarea></label>
+        <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="msg" id="msg"></div>
+        <button class="btn" id="go" type="submit">Confirmar reunión</button>
+        <div class="legal">Usamos tus datos solo para coordinar esta reunión.</div>
+      </form>
+    </div>
+
+    <!-- Paso 3: confirmado -->
+    <div id="s3" hidden class="done">
+      <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>¡Listo, nos vemos!</h2>
+      <p id="dmsg"></p>
+      <div class="box" id="dbox"></div>
+      <div class="actions">
+        <a class="ghost" id="gcal" target="_blank" rel="noopener">Agregar a Google Calendar</a>
+        <button class="ghost" id="ics">Descargar invitación (.ics)</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© Juaquin 365</footer>
+
+<script>
+(() => {
+  const SB_URL = 'https://ymftwztpbaxpbqnwvnow.supabase.co';
+  const SB_KEY = 'sb_publishable_rqvGPwdiHAT7BUZEHVfY3A_tibPaInx';
+  const TZ = 'America/Montevideo';      // UTC-3 todo el año
+  const UY_OFFSET = 3;                   // horas a sumar para pasar a UTC
+  const HORAS = [[18,0],[18,30],[19,0],[19,30]];
+  const DIAS_HABILES = [1,2,3,4,5];      // lunes a viernes
+  const DIAS_ADELANTE = 30;
+  const DURACION = 30;
+
+  const $ = id => document.getElementById(id);
+  const userTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const sameTZ = new Date().getTimezoneOffset() === UY_OFFSET * 60 || userTZ === TZ;
+
+  const fmt = (d, o, tz = TZ) => new Intl.DateTimeFormat('es-UY', { timeZone: tz, ...o }).format(d);
+  const hora = (d, tz = TZ) => fmt(d, { hour: '2-digit', minute: '2-digit', hour12: false }, tz);
+  const fechaLarga = d => fmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
+
+  // Fecha "de Uruguay" de hoy
+  const now = new Date();
+  const uyToday = new Date(now.getTime() - UY_OFFSET * 3600e3);
+  const today = { y: uyToday.getUTCFullYear(), m: uyToday.getUTCMonth(), d: uyToday.getUTCDate() };
+  const keyOf = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const slotDate = (y, m, d, h, mi) => new Date(Date.UTC(y, m, d, h + UY_OFFSET, mi));
+
+  let ocupados = new Set();
+  let view = { y: today.y, m: today.m };
+  let selDay = null, selSlot = null;
+
+  async function rpc(fn, body) {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await r.json().catch(() => null);
+    if (!r.ok) throw new Error((data && (data.message || data.hint)) || 'Error de conexión');
+    return data;
+  }
+
+  function slotsDelDia(y, m, d) {
+    const dow = new Date(Date.UTC(y, m, d)).getUTCDay();
+    if (!DIAS_HABILES.includes(dow)) return [];
+    const minimo = Date.now() + 60 * 60e3;
+    return HORAS.map(([h, mi]) => slotDate(y, m, d, h, mi))
+      .filter(s => s.getTime() > minimo && !ocupados.has(s.getTime()));
+  }
+  function enRango(y, m, d) {
+    const t = Date.UTC(y, m, d), t0 = Date.UTC(today.y, today.m, today.d);
+    return t >= t0 && t <= t0 + DIAS_ADELANTE * 864e5;
+  }
+
+  function renderCal() {
+    const first = new Date(Date.UTC(view.y, view.m, 1));
+    $('mlabel').textContent = fmt(first, { month: 'long', year: 'numeric' }, 'UTC');
+    const offset = (first.getUTCDay() + 6) % 7; // lunes primero
+    const dim = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
+    const box = $('days'); box.innerHTML = '';
+    for (let i = 0; i < offset; i++) box.appendChild(document.createElement('div'));
+    let firstAvail = null;
+    for (let d = 1; d <= dim; d++) {
+      const b = document.createElement('button');
+      b.className = 'day'; b.textContent = d;
+      const k = keyOf(view.y, view.m, d);
+      if (view.y === today.y && view.m === today.m && d === today.d) b.classList.add('today');
+      const ok = enRango(view.y, view.m, d) && slotsDelDia(view.y, view.m, d).length > 0;
+      if (ok) {
+        b.classList.add('on');
+        b.setAttribute('aria-label', `${d}, con horarios libres`);
+        b.onclick = () => pickDay(view.y, view.m, d);
+        if (!firstAvail) firstAvail = d;
+      } else b.disabled = true;
+      if (selDay === k) b.classList.add('sel');
+      box.appendChild(b);
+    }
+    const cur = view.y * 12 + view.m, t = today.y * 12 + today.m;
+    $('prev').disabled = cur <= t;
+    const lim = new Date(Date.UTC(today.y, today.m, today.d) + DIAS_ADELANTE * 864e5);
+    $('next').disabled = cur >= lim.getUTCFullYear() * 12 + lim.getUTCMonth();
+    return firstAvail;
+  }
+
+  function pickDay(y, m, d) {
+    selDay = keyOf(y, m, d);
+    renderCal();
+    const libres = slotsDelDia(y, m, d);
+    $('dlabel').textContent = fechaLarga(slotDate(y, m, d, 12, 0));
+    const box = $('slots'); box.innerHTML = '';
+    if (!libres.length) { box.innerHTML = '<div class="empty">No quedan horarios libres este día.</div>'; return; }
+    libres.forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'slot';
+      b.innerHTML = hora(s) + (sameTZ ? '' : `<small>${hora(s, userTZ)} en tu hora</small>`);
+      b.onclick = () => pickSlot(s);
+      box.appendChild(b);
+    });
+  }
+
+  function pickSlot(s) {
+    selSlot = s;
+    $('chosen').innerHTML = `<b>${fechaLarga(s)}</b>&nbsp;· ${hora(s)} a ${hora(new Date(s.getTime() + DURACION * 60e3))} h (Uruguay)`;
+    $('s1').hidden = true; $('s2').hidden = false; $('msg').textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector('[name=nombre]').focus();
+  }
+
+  async function cargar() {
+    $('loading') && ($('loading').textContent = 'Cargando disponibilidad…');
+    try {
+      const desde = new Date().toISOString();
+      const hasta = new Date(Date.now() + (DIAS_ADELANTE + 2) * 864e5).toISOString();
+      const rows = await rpc('agenda_ocupados', { desde, hasta });
+      ocupados = new Set((rows || []).map(r => new Date(typeof r === 'string' ? r : Object.values(r)[0]).getTime()));
+    } catch (e) {
+      console.error(e);
+      $('slots').innerHTML = '<div class="empty">No pudimos cargar la agenda. Probá de nuevo en un rato.</div>';
+      return false;
+    }
+    return true;
+  }
+
+  function primerDia() {
+    for (let i = 0; i <= DIAS_ADELANTE; i++) {
+      const t = new Date(Date.UTC(today.y, today.m, today.d) + i * 864e5);
+      const y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate();
+      if (slotsDelDia(y, m, d).length) return { y, m, d };
+    }
+    return null;
+  }
+
+  // Envío
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, v = Object.fromEntries(new FormData(f));
+    if (v.web) return; // bot
+    const msg = $('msg');
+    if (!v.nombre.trim() || v.nombre.trim().length < 2) return msg.textContent = 'Poné tu nombre.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) return msg.textContent = 'Revisá el email.';
+    if (v.whatsapp.replace(/\D/g, '').length < 6) return msg.textContent = 'Revisá el número de WhatsApp.';
+    msg.textContent = ''; $('go').disabled = true; $('go').textContent = 'Confirmando…';
+    try {
+      const r = await rpc('agenda_reservar', {
+        p_inicio: selSlot.toISOString(), p_nombre: v.nombre, p_email: v.email, p_whatsapp: v.whatsapp,
+        p_empresa: v.empresa || null, p_rubro: v.rubro || null, p_motivo: v.motivo || null
+      });
+      done(r, v);
+    } catch (err) {
+      msg.textContent = err.message || 'No se pudo reservar.';
+      if (/ocup/i.test(err.message)) { await cargar(); }
+    } finally { $('go').disabled = false; $('go').textContent = 'Confirmar reunión'; }
+  });
+
+  function done(r, v) {
+    const ini = selSlot, fin = new Date(ini.getTime() + DURACION * 60e3);
+    $('s2').hidden = true; $('s3').hidden = false;
+    $('dmsg').textContent = `Gracias ${v.nombre.trim().split(' ')[0]}. Te espero el ${fechaLarga(ini)} a las ${hora(ini)} h (hora de Uruguay). Guardá este link para entrar a la llamada:`;
+    $('dbox').innerHTML = `<div><b>Cuándo:</b> ${fechaLarga(ini)}, ${hora(ini)} a ${hora(fin)} h (Uruguay)${sameTZ ? '' : ` · ${hora(ini, userTZ)} en tu hora`}</div>
+      <div><b>Link:</b> <a href="${r.sala}" target="_blank" rel="noopener">${r.sala}</a></div>`;
+    const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const title = 'Videollamada con Juaquin 365';
+    const details = `Link de la videollamada: ${r.sala}`;
+    $('gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(ini)}/${z(fin)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(r.sala)}`;
+    $('ics').onclick = () => {
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Juaquin365//Agenda//ES','METHOD:PUBLISH','BEGIN:VEVENT',
+        `UID:${r.id}@juaquin365`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(ini)}`,`DTEND:${z(fin)}`,
+        `SUMMARY:${title}`,`DESCRIPTION:${details}`,`LOCATION:${r.sala}`,`URL:${r.sala}`,
+        'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Recordatorio','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'reunion-juaquin365.ics'; a.click();
+    };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Init
+  ['lun','mar','mié','jue','vie','sáb','dom'].forEach(n => { const e = document.createElement('div'); e.className = 'dow'; e.textContent = n; $('dows').appendChild(e); });
+  if (!sameTZ) $('tzlabel').textContent = 'Hora de Uruguay (abajo, tu hora local)';
+  $('prev').onclick = () => { view.m--; if (view.m < 0) { view.m = 11; view.y--; } renderCal(); };
+  $('next').onclick = () => { view.m++; if (view.m > 11) { view.m = 0; view.y++; } renderCal(); };
+  $('back').onclick = () => { $('s2').hidden = true; $('s1').hidden = false; };
+
+  renderCal();
+  cargar().then(ok => {
+    if (!ok) return;
+    const p = primerDia();
+    if (p) { view = { y: p.y, m: p.m }; pickDay(p.y, p.m, p.d); }
+    else { renderCal(); $('slots').innerHTML = '<div class="empty">No hay horarios libres en los próximos días. Escribime y lo coordinamos.</div>'; }
+  });
+})();
+</script>
+</body>
+</html>
