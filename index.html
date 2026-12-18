@@ -106,6 +106,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f textarea{min-height:88px;resize:vertical}
 .f label{position:absolute;left:16px;top:9px;font-size:11px;font-weight:700;color:var(--mute);pointer-events:none}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(254,117,10,.12)}
+.f{--ph-pt:14px}
 .f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141414' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 .msg{grid-column:1/-1;font-size:14px;color:var(--err)}
@@ -187,7 +188,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 20px 40px
       <div class="f"><input id="i1" name="nombre" required maxlength="80" autocomplete="name" placeholder=" "><label for="i1">Nombre *</label></div>
       <div class="f"><input id="i2" name="empresa" maxlength="100" autocomplete="organization" placeholder=" "><label for="i2">Empresa</label></div>
       <div class="f"><input id="i3" name="email" type="email" required maxlength="120" autocomplete="email" placeholder=" "><label for="i3">Email *</label></div>
-      <div class="f"><input id="i4" name="whatsapp" type="tel" required maxlength="25" autocomplete="tel" placeholder="+598 9X XXX XXX"><label for="i4">WhatsApp *</label></div>
+      <div class="f"><input id="i4" name="whatsapp" type="tel" inputmode="tel" required maxlength="25" autocomplete="tel-national" data-phone><label for="i4">WhatsApp *</label></div>
       <div class="f full"><select id="i5" name="rubro"><option value="">Elegí una opción</option><option>Comercio / tienda</option><option>Servicios profesionales</option><option>Gastronomía</option><option>Inmobiliaria</option><option>Salud / estética</option><option>Construcción / oficios</option><option>Turismo</option><option>Otro</option></select><label for="i5">Rubro</label></div>
       <div class="f full"><textarea id="i6" name="motivo" maxlength="600" placeholder=" "></textarea><label for="i6">¿Qué querés resolver? (opcional)</label></div>
       <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -211,6 +212,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 20px 40px
 </main>
 
 <footer>© Juaquin 365</footer>
+<script src="/phone.js"></script>
 <script>
 (() => {
   const SB_URL = 'https://ymftwztpbaxpbqnwvnow.supabase.co';
@@ -336,10 +338,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 20px 40px
     if (v.web) return;
     if (v.nombre.trim().length < 2) { msg.textContent = 'Poné tu nombre.'; return $('i1').focus(); }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) { msg.textContent = 'Revisá el email.'; return $('i3').focus(); }
-    if (v.whatsapp.replace(/\D/g, '').length < 6) { msg.textContent = 'Revisá el número de WhatsApp.'; return $('i4').focus(); }
+    if (J365Phone.digits($('i4')).length < 6) { msg.textContent = 'Revisá el número de WhatsApp.'; return $('i4').focus(); }
     msg.textContent = ''; const go = $('go'); go.disabled = true; go.firstChild.textContent = 'Confirmando… ';
     try {
-      const r = await rpc('agenda_reservar', { p_inicio: selSlot.toISOString(), p_nombre: v.nombre, p_email: v.email, p_whatsapp: v.whatsapp, p_empresa: v.empresa || null, p_rubro: v.rubro || null, p_motivo: v.motivo || null });
+      const r = await rpc('agenda_reservar', { p_inicio: selSlot.toISOString(), p_nombre: v.nombre, p_email: v.email, p_whatsapp: J365Phone.full($('i4')), p_empresa: v.empresa || null, p_rubro: v.rubro || null, p_motivo: v.motivo || null });
       done(r, v);
     } catch (err) {
       msg.textContent = err.message || 'No se pudo reservar.';

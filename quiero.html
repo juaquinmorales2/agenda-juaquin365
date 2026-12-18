@@ -70,7 +70,7 @@ footer{margin-top:28px;font-size:12px;color:var(--mute);display:flex;justify-con
     <form id="form" novalidate>
       <div class="f"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="80" required></div>
       <div class="f"><label for="negocio">Tu negocio y rubro <small>(ej.: Ferretería Sosa, Maldonado)</small></label><input id="negocio" name="negocio" autocomplete="organization" maxlength="120" required></div>
-      <div class="f"><label for="tel">Tu WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="099 123 456" maxlength="30" required></div>
+      <div class="f"><label for="tel">Tu WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="30" required data-phone></div>
       <div class="f"><label for="ig">Tu Instagram <small>(opcional)</small></label><input id="ig" name="ig" autocomplete="off" placeholder="@tunegocio" maxlength="60"></div>
       <div class="f">
         <label>¿Qué te gustaría resolver?</label>
@@ -101,6 +101,7 @@ footer{margin-top:28px;font-size:12px;color:var(--mute);display:flex;justify-con
   <footer><span>© Juaquin.365</span><span>Hecho en Uruguay</span></footer>
 </div>
 
+<script src="/phone.js"></script>
 <script>
 (() => {
   const SB_URL = 'https://ymftwztpbaxpbqnwvnow.supabase.co';
@@ -132,10 +133,10 @@ footer{margin-top:28px;font-size:12px;color:var(--mute);display:flex;justify-con
   $('form').addEventListener('submit', async e => {
     e.preventDefault(); err('');
     if ($('web').value) return;                                   // bot
-    const nombre = $('nombre').value.trim(), negocio = $('negocio').value.trim(), tel = $('tel').value.trim();
+    const nombre = $('nombre').value.trim(), negocio = $('negocio').value.trim(), tel = J365Phone.full($('tel'));
     if (!nombre) return err('Poné tu nombre.'), $('nombre').focus();
     if (!negocio) return err('Contame cuál es tu negocio.'), $('negocio').focus();
-    if (tel.replace(/\D/g, '').length < 8) return err('Revisá tu WhatsApp, parece incompleto.'), $('tel').focus();
+    if (J365Phone.digits($('tel')).length < 7) return err('Revisá tu WhatsApp, parece incompleto.'), $('tel').focus();
     const quiere = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent);
     const mensaje = [`Negocio: ${negocio}`, quiere.length ? `Quiere: ${quiere.join(', ')}` : '', $('msg').value.trim()].filter(Boolean).join(' | ').slice(0, 2000);
     $('enviar').disabled = true;
