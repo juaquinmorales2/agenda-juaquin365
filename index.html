@@ -3,256 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agendá una videollamada · Juaquin.365</title>
-<meta name="description" content="Reservá 30 minutos con Juaquin para ver cómo un CRM y un empleado con IA pueden ayudar a tu empresa.">
-<meta property="og:title" content="Agendá una videollamada con Juaquin.365">
-<meta property="og:description" content="30 minutos, sin compromiso. Lunes a viernes de 18 a 20 h (hora de Uruguay).">
-<meta name="theme-color" content="#f6f4f0">
+<title>Agendá una videollamada · Juaquin 365</title>
+<meta name="description" content="Reservá 30 minutos con Juaquin. Lunes a viernes de 18 a 20 h (hora de Uruguay).">
+<meta property="og:title" content="Agendá una videollamada con Juaquin 365">
+<meta property="og:description" content="30 minutos, sin compromiso.">
+<meta property="og:image" content="/img/juaquin.jpg">
+<meta name="theme-color" content="#fe750a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141414'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23fe750a'/%3E%3Ctext x='30' y='44' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23fff'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f4f0; --card:#ffffff; --ink:#141414; --ink2:#55524d; --mute:#8d8980; --line:#e8e4dc; --soft:#f1eee8;
-  --accent:#fe750a; --accent-soft:#fff1e6; --ok:#16a34a; --err:#dc2626;
+  --brand:#fe750a; --brand-soft:#fff1e6; --ink:#141414; --ink-2:#55524d; --mute:#8d8980;
+  --paper:#f6f4f0; --line:#e8e4dc; --ok:#16a34a; --err:#dc2626;
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:"Instrument Serif",Georgia,serif;
-  --r:20px; --shadow:0 1px 2px rgba(20,20,20,.04),0 12px 40px -12px rgba(20,20,20,.12);
+  --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;
-  background-image:radial-gradient(700px 380px at 100% 0,rgba(254,117,10,.10),transparent 70%),radial-gradient(600px 400px at 0 100%,rgba(254,117,10,.06),transparent 70%)}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font:inherit;color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+[hidden]{display:none!important}
 
-/* Top bar */
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
-.brand{display:inline-flex;align-items:center;background:#000;border-radius:14px;padding:9px 16px}.brand img{display:block;height:26px;width:auto}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;position:relative;font-size:18px}
-.mark::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.brand span b{color:var(--accent)}
-.clock{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+/* hero naranja */
+.hero{position:relative;background:var(--brand);padding:22px 20px 150px;overflow:hidden;text-align:center}
+.hero__bg{position:absolute;inset:0;pointer-events:none}
+.hero__dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1.4px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 75%);opacity:.5}
+.blob{position:absolute;border-radius:50%;filter:blur(70px)}
+.b1{width:460px;height:460px;background:#ffb070;top:-160px;right:-100px;opacity:.6}
+.b2{width:380px;height:380px;background:#fff;bottom:-200px;left:-120px;opacity:.35}
+.ring{position:absolute;border:2px solid rgba(255,255,255,.5);border-radius:50%}
+.r1{width:180px;height:180px;left:7%;top:38%}
+.r2{width:110px;height:110px;right:10%;top:26%;border-style:dashed}
+.top{position:relative;z-index:2;max-width:880px;margin:0 auto 48px;display:flex;align-items:center;justify-content:space-between}
+.logo svg{height:22px;width:auto;display:block;color:var(--ink)}
+.logo circle{fill:#fff}
+.clock{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:rgba(255,255,255,.28);padding:7px 14px;border-radius:999px}
+.clock i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.kicker{position:relative;z-index:2;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+h1{position:relative;z-index:2;font-size:clamp(40px,6.4vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:0 0 24px}
+h1 em{display:block;font-family:var(--serif);font-weight:400;letter-spacing:-.03em;color:#fff}
+.me{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;background:rgba(255,255,255,.28);padding:6px 16px 6px 6px;border-radius:999px}
+.me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 
-/* Layout */
-.layout{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
-.intro .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px}
-.intro h1 em{color:var(--accent)}
-.intro p.lead{font-size:17px;line-height:1.6;color:var(--ink2);margin:0 0 28px;max-width:34ch}
-.facts{display:grid;gap:10px;margin:0 0 28px;padding:0;list-style:none}
-.facts li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
-.facts i{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.facts svg{width:17px;height:17px;stroke:var(--ink)}
-.host{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:340px}
-.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ff9a45,#fe750a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
-.host b{display:block;font-size:15px}
-.host small{color:var(--mute);font-size:13px}
-.verse{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink2);line-height:1.4;max-width:30ch}
-.verse span{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
-
-/* Card */
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
-.steps{display:flex;gap:6px;padding:18px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-.steps div{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px}
-.steps div b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--soft);color:var(--mute)}
-.steps div.on{color:var(--ink);background:var(--soft)}
-.steps div.on b{background:var(--ink);color:#fff}
-.steps div.ok b{background:var(--accent);color:#fff}
-.pane{padding:26px 24px 28px}
-.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+/* tarjeta */
+.card{position:relative;z-index:3;max-width:760px;margin:-110px auto 0;background:#fff;border-radius:32px;box-shadow:0 30px 70px -24px rgba(80,25,0,.35),0 1px 0 rgba(0,0,0,.02)}
+.steps{display:flex;justify-content:center;gap:8px;padding:22px 20px 0}
+.steps div{height:6px;width:34px;border-radius:999px;background:var(--line);transition:background .3s,width .3s var(--ease)}
+.steps div.on{background:var(--ink);width:54px}
+.steps div.ok{background:var(--brand)}
+.steps span{display:none}
+.pane{padding:22px 34px 34px}
+.label{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .arrows{display:flex;gap:6px}
-.arrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.arrows button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
 .arrows button:hover{border-color:var(--ink)}
 .arrows button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
 
-/* Date strip */
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px 22px;scrollbar-width:none}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;margin:0 -2px 18px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.date{flex:0 0 92px;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 8px 12px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
-.date:hover{border-color:var(--ink);transform:translateY(-2px)}
-.date .dw{font-size:12px;color:var(--mute);text-transform:capitalize}
-.date .dn{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:4px 0 2px}
-.date .dm{font-size:12px;color:var(--ink2);text-transform:capitalize}
-.date .free{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:999px}
+.date{flex:0 0 86px;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:14px 6px 13px;text-align:center;cursor:pointer;transition:transform .25s var(--ease),border-color .2s,background .2s}
+.date:hover{border-color:var(--ink);transform:translateY(-3px)}
+.date .dw{font-size:12px;font-weight:600;color:var(--mute);text-transform:capitalize}
+.date .dn{font-size:30px;font-weight:800;letter-spacing:-.05em;margin:2px 0 0}
+.date .dm{display:none}
+.date .free{display:block;width:6px;height:6px;margin:8px auto 0;border-radius:50%;background:var(--brand);font-size:0}
 .date.sel{background:var(--ink);border-color:var(--ink);color:#fff}
-.date.sel .dw,.date.sel .dm{color:rgba(255,255,255,.7)}
-.date.sel .free{background:var(--accent);color:#fff}
-.date.full{opacity:.45;cursor:default;transform:none}
-.date.full:hover{border-color:var(--line)}
-.date.full .free{color:var(--mute);background:var(--soft)}
+.date.sel .dw{color:rgba(255,255,255,.6)}
+.date.full{opacity:.35;cursor:default;transform:none}
+.date.full .free{background:var(--line)}
 
-/* Times */
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.time{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 8px;cursor:pointer;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em;transition:.15s}
-.time small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:3px}
-.time:hover{border-color:var(--accent);color:var(--accent)}
-.time.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:14px 6px;cursor:pointer;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.02em;transition:.2s}
+.time small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.time:hover{border-color:var(--brand);color:var(--brand)}
+.time.sel{background:var(--brand);border-color:var(--brand);color:#fff}
 .time.sel small{color:rgba(255,255,255,.85)}
-.time:disabled{text-decoration:line-through;color:#c9c4ba;background:var(--soft);cursor:default;border-color:var(--soft)}
-.tzn{font-size:13px;color:var(--mute);margin-top:12px}
+.time:disabled{text-decoration:line-through;color:#c9c4ba;background:var(--paper);border-color:var(--paper);cursor:default}
+.tzn{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
 
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.summary{font-size:14px;color:var(--ink2);line-height:1.4}
-.summary b{color:var(--ink);font-weight:600}
-.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:15px 24px;font-weight:600;font-size:15px;cursor:pointer;transition:.15s;white-space:nowrap}
-.cta:hover{background:var(--accent)}
-.cta:disabled{background:#d8d3ca;cursor:default}
-.cta svg{width:16px;height:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
+.summary{font-size:15px;color:var(--ink-2);line-height:1.35}
+.summary b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;cursor:pointer;transition:transform .25s var(--ease),background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn:disabled{background:#ddd8cf;color:#fff;cursor:default;transform:none}
+.btn svg{width:16px;height:16px}
 
-/* Form */
-.back{background:none;border:none;color:var(--ink2);cursor:pointer;padding:0;font-size:14px;display:inline-flex;gap:6px;align-items:center;margin-bottom:18px}
+.back{background:none;border:none;color:var(--ink-2);cursor:pointer;padding:0;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center;margin-bottom:16px}
 .back:hover{color:var(--ink)}
-.chip{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin-bottom:24px}
-.chip .cal{width:44px;height:48px;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.chip .cal span{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
-.chip .cal b{font-size:20px;line-height:1}
-.chip div p{margin:0;font-size:15px;font-weight:600}
-.chip div small{color:var(--ink2);font-size:13px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.chip{display:flex;align-items:center;gap:14px;background:var(--brand-soft);border-radius:20px;padding:14px 16px;margin-bottom:22px}
+.chip .cal{width:46px;height:50px;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.chip .cal span{font-size:10px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.08em}
+.chip .cal b{font-size:21px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.chip p{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.chip small{color:var(--ink-2);font-size:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f{position:relative}
 .f.full{grid-column:1/-1}
-.f input,.f textarea,.f select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px 14px 8px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
-.f textarea{min-height:96px;resize:vertical}
-.f label{position:absolute;left:15px;top:8px;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.02em;pointer-events:none}
-.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,20,20,.06)}
-.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141414' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.f input,.f textarea,.f select{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:23px 15px 9px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
+.f textarea{min-height:88px;resize:vertical}
+.f label{position:absolute;left:16px;top:9px;font-size:11px;font-weight:700;color:var(--mute);pointer-events:none}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(254,117,10,.12)}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141414' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
-.msg{grid-column:1/-1;font-size:14px;color:var(--err);min-height:0}
-.formbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
-.legal{font-size:12px;color:var(--mute);max-width:32ch}
+.msg{grid-column:1/-1;font-size:14px;color:var(--err)}
+.msg:empty{display:none}
+.formbar{grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:8px}
+.legal{display:none}
 
-/* Done */
-.done{text-align:center;padding:16px 6px 6px}
-.burst{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
-.burst div{width:48px;height:48px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.done{text-align:center;padding:10px 0 4px}
+.burst{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+.burst div{width:50px;height:50px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.done h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 8px;letter-spacing:-.02em}
-.done p{color:var(--ink2);margin:0 auto 24px;max-width:44ch;line-height:1.6}
-.ticket{text-align:left;border:1px dashed #d9d3c8;border-radius:18px;padding:18px 20px;margin:0 auto 22px;max-width:480px;display:grid;gap:12px;font-size:14px;background:#fffdfa}
+.done h2{font-size:44px;font-weight:800;letter-spacing:-.05em;margin:0 0 6px}
+.done h2 em{font-family:var(--serif);font-weight:400;color:var(--brand);letter-spacing:-.02em}
+.done p{color:var(--ink-2);margin:0 auto 22px;max-width:40ch;line-height:1.5}
+.ticket{text-align:left;background:var(--paper);border-radius:22px;padding:18px 22px;margin:0 auto 20px;max-width:460px;display:grid;gap:10px;font-size:14px}
 .ticket div{display:flex;justify-content:space-between;gap:16px}
 .ticket span{color:var(--mute)}
-.ticket b{text-align:right;font-weight:600}
-.ticket a{color:var(--accent);font-weight:600;word-break:break-all;text-align:right}
+.ticket b{text-align:right}
+.ticket a{color:var(--brand);font-weight:700;word-break:break-all;text-align:right}
 .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink)}
-.ghost:hover{border-color:var(--ink)}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:.2s}
+.ghost:hover{background:var(--ink);color:#fff}
 .ghost svg{width:16px;height:16px}
 
-.skeleton{display:flex;gap:10px;margin-bottom:22px}
-.skeleton i{flex:0 0 92px;height:118px;border-radius:18px;background:linear-gradient(90deg,var(--soft),#faf8f4,var(--soft));background-size:200% 100%;animation:sh 1.2s infinite}
+.skeleton{display:flex;gap:10px;margin-bottom:18px}
+.skeleton i{flex:0 0 86px;height:96px;border-radius:20px;background:linear-gradient(90deg,var(--paper),#fbfaf7,var(--paper));background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--ink2);font-size:14px;line-height:1.6}
-footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
-[hidden]{display:none!important}
-.fade{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.empty{padding:18px;border-radius:18px;background:var(--paper);color:var(--ink-2);font-size:14px;line-height:1.5;text-align:center}
+.fade{animation:fade .4s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 20px 40px}
 
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:28px}
-  .intro p.lead{max-width:none}
-  .verse{display:none}
-  .top{margin-bottom:28px}
-}
-@media (max-width:560px){
-  .wrap{padding:18px 14px 32px}
-  .clock{display:none}
-  .intro h1{font-size:40px}
-  .host{display:none}
-  .pane{padding:20px 16px 22px}
-  .steps{padding:14px 12px;overflow-x:auto}
-  .steps div span{display:none}
-  .steps div.on span{display:inline}
+@media (max-width:600px){
+  .hero{padding:18px 16px 130px}
+  .top{margin-bottom:34px}
+  .r1,.r2{display:none}
+  .card{margin:-100px 12px 0;border-radius:28px}
+  .pane{padding:18px 18px 24px}
   .times{grid-template-columns:repeat(2,1fr)}
   form{grid-template-columns:1fr}
-  .bar,.formbar{flex-direction:column;align-items:stretch}
-  .cta{justify-content:center}
-  .done h2{font-size:34px}
+  .bar{flex-direction:column;align-items:stretch;text-align:center}
+  .formbar .btn{width:100%}
+  .done h2{font-size:38px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="/" aria-label="Juaquin.365"><img src="/email/logo-mail.png" alt="J.365" width="138" height="30"></a>
-    <div class="clock"><span class="dot"></span><span id="clock">Uruguay</span></div>
-  </header>
+<header class="hero">
+  <div class="hero__bg" aria-hidden="true"><span class="hero__dots"></span><span class="blob b1"></span><span class="blob b2"></span><span class="ring r1"></span><span class="ring r2"></span></div>
+  <div class="top"><a class="logo" href="/" aria-label="Juaquin 365"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="241 349 1205 188" role="img" aria-label="J.365">
+<g fill="currentColor" fill-rule="evenodd"><path d="M529 348.5L459.5 455L447 468.5L436 476.5L426 481.5L410 485.5L288 485.5L240.5 537L429 537.5L430 536.5L448 534.5L459 530.5L462 530.5L489 517.5L503 507.5L517.5 493L524.5 484L609.5 350L609 348.5Z"/><path d="M1030 350.5L1029 351.5L1017 352.5L1004 356.5L986 366.5L970.5 380L960.5 392L948.5 410L917.5 465L908.5 484L905.5 494L904.5 501L907.5 514L920 526.5L927 529.5L936 531.5L943 531.5L944 532.5L959 532.5L960 531.5L962 532.5L975 532.5L976 531.5L984 531.5L985 532.5L990 532.5L991 531.5L1039 531.5L1040 532.5L1064 531.5L1069 532.5L1070 531.5L1085 530.5L1101 525.5L1123 513.5L1140.5 498L1151.5 483L1160.5 464L1162.5 456L1162.5 444L1156.5 431L1152 426.5L1143 421.5L1131 418.5L1003.5 419L1011.5 406L1019 398.5L1029 393.5L1039 391.5L1174 391.5L1200.5 352ZM1236 350.5L1233.5 353L1227.5 365L1206.5 399L1187.5 435L1180.5 446L1175.5 458L1340 458.5L1345.5 464L1342.5 473L1337 479.5L1324 485.5L1168 485.5L1141.5 531L1143 532.5L1144 531.5L1216 531.5L1217 532.5L1220 531.5L1240 531.5L1241 532.5L1251 532.5L1252 531.5L1329 531.5L1352 525.5L1370 516.5L1381 508.5L1394.5 495L1403.5 482L1408.5 472L1413.5 455L1413.5 446L1410.5 437L1405.5 430L1397 423.5L1390 420.5L1376 417.5L1260 417.5L1257 418.5L1256.5 417L1267.5 398L1273 392.5L1276 391.5L1420 391.5L1446.5 352L1446 350.5ZM736 351.5L704.5 386L700 392.5L860 392.5L863 393.5L866.5 397L866.5 404L864.5 408L858 414.5L846 418.5L743 418.5L736.5 427L717.5 458L825 458.5L826 459.5L831 459.5L835.5 463L836.5 468L834.5 473L826 481.5L815 485.5L664 485.5L631.5 531L825 531.5L842 527.5L854 522.5L874 509.5L887.5 496L894.5 486L899.5 476L902.5 465L901.5 453L898.5 447L893 441.5L885.5 438L894 435.5L909 427.5L926.5 410L933.5 397L936.5 387L936.5 376L931.5 365L926 359.5L919 355.5L910 352.5L903 352.5L902 351.5ZM985.5 459L1090 458.5L1093.5 461L1094.5 466L1091.5 473L1085 480.5L1079 484.5L1068 487.5L975 487.5L970 485.5L968.5 483L968.5 478L972.5 470L981 460.5Z"/></g>
+<circle cx="583.5" cy="500" r="36" fill="#fb7308"/>
+</svg></a><span class="clock"><i></i><span id="clock">Uruguay</span></span></div>
+  <p class="kicker">Videollamada · 30 min</p>
+  <h1>Hablemos.<em>Elegí tu horario.</em></h1>
+  <span class="me"><img src="/img/juaquin.jpg" alt="" width="34" height="34">Con Juaquin Morales</span>
+</header>
 
-  <div class="layout">
-    <section class="intro">
-      <div class="kicker">Videollamada · 30 min</div>
-      <h1>Hablemos de tu <em>empresa</em>.</h1>
-      <p class="lead">Media hora para conocerte, entender cómo trabajás hoy y ver, sin vueltas, si un CRM a medida o un empleado con IA te pueden ahorrar tiempo y traer más clientes.</p>
-      <ul class="facts">
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>30 minutos, sin compromiso</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></i>Link de la videollamada al instante</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Lunes a viernes, 18 a 20 h (Uruguay)</li>
-      </ul>
-      <div class="host"><div class="avatar">JM</div><div><b>Juaquin Morales</b><small>Fundador de Juaquin.365 · Punta del Este</small></div></div>
-      <div class="verse">“Si puedes creer, al que cree todo le es posible.”<span>Marcos 9:23</span></div>
-    </section>
+<main class="card" aria-live="polite">
+  <nav class="steps" aria-label="Pasos"><div id="st1" class="on"><span>Fecha</span></div><div id="st2"><span>Datos</span></div><div id="st3"><span>Listo</span></div></nav>
 
-    <section class="card" aria-live="polite">
-      <nav class="steps" aria-label="Pasos">
-        <div id="st1" class="on"><b>1</b><span>Fecha y hora</span></div>
-        <div id="st2"><b>2</b><span>Tus datos</span></div>
-        <div id="st3"><b>3</b><span>Confirmado</span></div>
-      </nav>
-
-      <!-- Paso 1 -->
-      <div class="pane fade" id="s1">
-        <div class="label"><span id="mlabel">Elegí un día</span><span class="arrows"><button id="prev" aria-label="Días anteriores"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><button id="next" aria-label="Días siguientes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
-        <div class="skeleton" id="skel"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="strip" id="strip" hidden></div>
-        <div class="label"><span id="dlabel">Horarios</span></div>
-        <div class="times" id="times"></div>
-        <div class="tzn" id="tzn">Horarios en hora de Uruguay (UTC−3).</div>
-        <div class="bar">
-          <div class="summary" id="summary">Elegí día y horario para seguir.</div>
-          <button class="cta" id="toForm" disabled>Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-
-      <!-- Paso 2 -->
-      <div class="pane fade" id="s2" hidden>
-        <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Cambiar horario</button>
-        <div class="chip"><div class="cal"><span id="cM"></span><b id="cD"></b></div><div><p id="cT"></p><small id="cS"></small></div></div>
-        <form id="f" novalidate>
-          <div class="f"><input id="i1" name="nombre" required maxlength="80" autocomplete="name" placeholder=" "><label for="i1">Nombre y apellido *</label></div>
-          <div class="f"><input id="i2" name="empresa" maxlength="100" autocomplete="organization" placeholder=" "><label for="i2">Empresa</label></div>
-          <div class="f"><input id="i3" name="email" type="email" required maxlength="120" autocomplete="email" placeholder=" "><label for="i3">Email *</label></div>
-          <div class="f"><input id="i4" name="whatsapp" type="tel" required maxlength="25" autocomplete="tel" placeholder="+598 9X XXX XXX"><label for="i4">WhatsApp *</label></div>
-          <div class="f full"><select id="i5" name="rubro"><option value="">Elegí una opción</option><option>Comercio / tienda</option><option>Servicios profesionales</option><option>Gastronomía</option><option>Inmobiliaria</option><option>Salud / estética</option><option>Construcción / oficios</option><option>Turismo</option><option>Otro</option></select><label for="i5">Rubro</label></div>
-          <div class="f full"><textarea id="i6" name="motivo" maxlength="600" placeholder="Ej: pierdo consultas de Instagram, quiero ordenar mis clientes, responder más rápido…"></textarea><label for="i6">¿Qué te gustaría resolver?</label></div>
-          <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="msg" id="msg" role="alert"></div>
-          <div class="formbar">
-            <div class="legal">Uso tus datos solo para coordinar esta reunión.</div>
-            <button class="cta" id="go" type="submit">Confirmar reunión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg></button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Paso 3 -->
-      <div class="pane fade" id="s3" hidden>
-        <div class="done">
-          <div class="burst"><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div></div>
-          <h2>¡Nos vemos!</h2>
-          <p id="dmsg"></p>
-          <div class="ticket" id="ticket"></div>
-          <div class="acts">
-            <a class="ghost" id="gcal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Google Calendar</a>
-            <button class="ghost" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar invitación</button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="pane fade" id="s1">
+    <div class="label"><span id="mlabel">Elegí un día</span><span class="arrows"><button id="prev" aria-label="Días anteriores"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><button id="next" aria-label="Días siguientes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button></span></div>
+    <div class="skeleton" id="skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="strip" id="strip" hidden></div>
+    <div class="label"><span id="dlabel">Horarios</span></div>
+    <div class="times" id="times"></div>
+    <div class="tzn" id="tzn">Hora de Uruguay</div>
+    <div class="bar">
+      <div class="summary" id="summary">Elegí un horario.</div>
+      <button class="btn" id="toForm" disabled>Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 
-  <footer><span>© Juaquin.365</span><span>Hecho con dedicación en Uruguay</span></footer>
-</div>
+  <div class="pane fade" id="s2" hidden>
+    <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>Cambiar horario</button>
+    <div class="chip"><div class="cal"><span id="cM"></span><b id="cD"></b></div><div><p id="cT"></p><small id="cS"></small></div></div>
+    <form id="f" novalidate>
+      <div class="f"><input id="i1" name="nombre" required maxlength="80" autocomplete="name" placeholder=" "><label for="i1">Nombre *</label></div>
+      <div class="f"><input id="i2" name="empresa" maxlength="100" autocomplete="organization" placeholder=" "><label for="i2">Empresa</label></div>
+      <div class="f"><input id="i3" name="email" type="email" required maxlength="120" autocomplete="email" placeholder=" "><label for="i3">Email *</label></div>
+      <div class="f"><input id="i4" name="whatsapp" type="tel" required maxlength="25" autocomplete="tel" placeholder="+598 9X XXX XXX"><label for="i4">WhatsApp *</label></div>
+      <div class="f full"><select id="i5" name="rubro"><option value="">Elegí una opción</option><option>Comercio / tienda</option><option>Servicios profesionales</option><option>Gastronomía</option><option>Inmobiliaria</option><option>Salud / estética</option><option>Construcción / oficios</option><option>Turismo</option><option>Otro</option></select><label for="i5">Rubro</label></div>
+      <div class="f full"><textarea id="i6" name="motivo" maxlength="600" placeholder=" "></textarea><label for="i6">¿Qué querés resolver? (opcional)</label></div>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="msg" id="msg" role="alert"></div>
+      <div class="formbar"><button class="btn" id="go" type="submit">Confirmar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg></button></div>
+    </form>
+  </div>
 
+  <div class="pane fade" id="s3" hidden>
+    <div class="done">
+      <div class="burst"><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div></div>
+      <h2>¡Nos <em>vemos!</em></h2>
+      <p id="dmsg"></p>
+      <div class="ticket" id="ticket"></div>
+      <div class="acts">
+        <a class="ghost" id="gcal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Google Calendar</a>
+        <button class="ghost" id="ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Invitación .ics</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© Juaquin 365</footer>
 <script>
 (() => {
   const SB_URL = 'https://ymftwztpbaxpbqnwvnow.supabase.co';
@@ -277,7 +235,7 @@ footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--mu
   let ocupados = new Set(), days = [], selDay = null, selSlot = null;
 
   // Reloj
-  const tick = () => $('clock').textContent = `Uruguay · ${hora(new Date())} h`;
+  const tick = () => $('clock').textContent = `${hora(new Date())} en Uruguay`;
   tick(); setInterval(tick, 30e3);
 
   async function rpc(fn, body) {
@@ -326,7 +284,7 @@ footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--mu
     selDay = key; selSlot = null;
     const day = days.find(d => d.key === key);
     [...$('strip').children].forEach((c, i) => c.classList.toggle('sel', days[i].key === key));
-    $('dlabel').textContent = `Horarios · ${fechaLarga(day.noon)}`;
+    $('dlabel').textContent = fechaLarga(day.noon);
     const el = $('times'); el.innerHTML = '';
     day.slots.forEach(s => {
       const b = document.createElement('button');
@@ -391,13 +349,13 @@ footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--mu
 
   function done(r, v) {
     const ini = selSlot, fin = new Date(ini.getTime() + DURACION * 60e3);
-    $('dmsg').textContent = `Gracias, ${v.nombre.trim().split(' ')[0]}. Te espero en la videollamada. Guardá el link o agregalo a tu calendario.`;
+    $('dmsg').textContent = `Gracias, ${v.nombre.trim().split(' ')[0]}. Te espero.`;
     $('ticket').innerHTML = `<div><span>Cuándo</span><b>${fechaLarga(ini)}</b></div>
       <div><span>Hora</span><b>${hora(ini)} a ${hora(fin)} h (Uruguay)${sameTZ ? '' : `<br>${hora(ini, userTZ)} en tu hora`}</b></div>
-      <div><span>Con</span><b>Juaquin Morales · Juaquin.365</b></div>
+      <div><span>Con</span><b>Juaquin Morales</b></div>
       <div><span>Link</span><a href="${r.sala}" target="_blank" rel="noopener">${r.sala.replace('https://', '')}</a></div>`;
     const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const title = 'Videollamada con Juaquin.365', details = `Link de la videollamada: ${r.sala}`;
+    const title = 'Videollamada con Juaquin 365', details = `Link de la videollamada: ${r.sala}`;
     $('gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(ini)}/${z(fin)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(r.sala)}`;
     $('ics').onclick = () => {
       const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Juaquin365//Agenda//ES','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${r.id}@juaquin365`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(ini)}`,`DTEND:${z(fin)}`,`SUMMARY:${title}`,`DESCRIPTION:${details}`,`LOCATION:${r.sala}`,`URL:${r.sala}`,'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Recordatorio','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -406,7 +364,7 @@ footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--mu
     step(3);
   }
 
-  if (!sameTZ) $('tzn').textContent = 'Horarios en hora de Uruguay (UTC−3). Abajo de cada uno, tu hora local.';
+  if (!sameTZ) $('tzn').textContent = 'Hora de Uruguay. Abajo, tu hora local.';
   cargar().then(() => {
     const first = days.find(d => d.libres.length);
     if (first) pickDay(first.key);
