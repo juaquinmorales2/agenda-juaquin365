@@ -14,12 +14,12 @@
   const flag = c => `https://flagcdn.com/w40/${c}.png`;
   const css = `
   .ph{position:relative}
-  .ph__btn{position:absolute;left:1px;top:1px;bottom:1px;display:flex;align-items:center;gap:7px;padding:var(--ph-pt,0) 10px 0 14px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:600;color:var(--ink,#141414);border-radius:14px 0 0 14px;z-index:2}
+  .ph__btn{position:absolute;left:1px;top:1px;bottom:1px;display:flex;align-items:center;gap:7px;padding:var(--ph-pt,0) 14px 0 14px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:600;color:var(--ink,#141414);border-radius:14px 0 0 14px;z-index:2}
   .ph__btn img,.ph__li img{width:22px;height:16px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
   .ph__btn svg{width:10px;height:10px;opacity:.55;transition:transform .2s}
   .ph.open .ph__btn svg{transform:rotate(180deg)}
   .ph__btn::after{content:"";position:absolute;right:0;top:28%;bottom:28%;width:1px;background:var(--line,#e8e4dc);margin-top:calc(var(--ph-pt,0px)/2)}
-  .ph input{padding-left:var(--ph-pl,104px)!important}
+  .ph input{padding-left:var(--ph-pl,118px)!important}
   .ph__menu{position:absolute;left:0;top:calc(100% + 6px);width:min(300px,100%);min-width:250px;background:#fff;border:1px solid var(--line,#e8e4dc);border-radius:18px;box-shadow:0 24px 60px -18px rgba(20,20,20,.28);z-index:60;overflow:hidden;display:none}
   .ph.open .ph__menu{display:block;animation:phIn .18s ease}
   @keyframes phIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -45,7 +45,8 @@
     const q = menu.querySelector('.ph__q'), ul = menu.querySelector('.ph__list');
     let cur = C[0], items = [], hi = -1;
 
-    const setBtn = () => { btn.innerHTML = `<img src="${flag(cur[0])}" alt="">+${cur[2]}<svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>`; btn.title = cur[1]; input.placeholder = cur[0] === 'uy' ? '99 123 456' : 'Tu número'; };
+    const setBtn = () => { btn.innerHTML = `<img src="${flag(cur[0])}" alt="">+${cur[2]}<svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>`; btn.title = cur[1]; input.placeholder = cur[0] === 'uy' ? '99 123 456' : 'Tu número'; fit(); };
+    const fit = () => requestAnimationFrame(() => { const w = btn.offsetWidth; if (w) input.style.setProperty('padding-left', (w + 14) + 'px', 'important'); });
     const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     function render() {
       const t = norm(q.value.trim().replace(/^\+/, ''));
@@ -82,6 +83,8 @@
     });
     input._ph = { get: () => cur };
     setBtn();
+    if (document.fonts) document.fonts.ready.then(fit);
+    new ResizeObserver(fit).observe(btn);
   }
 
   window.J365Phone = {
